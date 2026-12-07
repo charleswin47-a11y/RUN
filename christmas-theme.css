@@ -1,0 +1,400 @@
+/* ============================================================================
+   A GRANDE FAMÍLIA RUN — CHRISTMAS UPDATE (MODULAR THEME CSS)
+   Identidade roxa/azul arcade preservada + paleta natalina marcante:
+   Vermelho (#dc2626), Verde Pinheiro (#15803d), Dourado (#ffd600),
+   Branco Neve (#f8fafc) e Azul Gelo (#38bdf8).
+   ============================================================================ */
+
+:root {
+  --xmas-red: #dc2626;
+  --xmas-red-bright: #ef4444;
+  --xmas-green: #15803d;
+  --xmas-green-bright: #22c55e;
+  --xmas-gold: #ffd600;
+  --xmas-snow: #f8fafc;
+  --xmas-ice: #38bdf8;
+}
+
+body.christmas-theme {
+  background: radial-gradient(circle at 50% 10%, #24194a 0%, #110d24 55%, #090714 100%) !important;
+}
+
+/* ----------------------------------------------------------------------------
+   1. CABEÇALHO, LOGOTIPO COM GORRO & FIO DE LUZES NATALINAS
+   ---------------------------------------------------------------------------- */
+body.christmas-theme header.indie-topbar {
+  border: 1px solid rgba(255, 214, 0, 0.5);
+  background: linear-gradient(180deg, rgba(34, 24, 66, 0.98) 0%, rgba(16, 11, 32, 0.98) 100%);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.55),
+    0 0 14px rgba(220, 38, 38, 0.22),
+    inset 0 2px 0 rgba(248, 250, 252, 0.45);
+  overflow: visible;
+}
+
+.xmas-lights-strip {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -6px;
+  height: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 120;
+  overflow: hidden;
+}
+
+.xmas-lights-strip::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: rgba(21, 128, 61, 0.85);
+}
+
+.xmas-bulb {
+  width: 6px;
+  height: 7px;
+  border-radius: 2px 2px 3px 3px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  animation: xmasTwinkle 1.5s infinite alternate ease-in-out;
+}
+.xmas-bulb.red { background: #ff2a4b; box-shadow: 0 0 7px #ff2a4b; animation-delay: 0s; }
+.xmas-bulb.green { background: #22c55e; box-shadow: 0 0 7px #22c55e; animation-delay: 0.4s; }
+.xmas-bulb.gold { background: #ffd600; box-shadow: 0 0 7px #ffd600; animation-delay: 0.8s; }
+.xmas-bulb.ice { background: #38bdf8; box-shadow: 0 0 7px #38bdf8; animation-delay: 1.2s; }
+
+@keyframes xmasTwinkle {
+  0% { opacity: 0.45; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1.1); }
+}
+
+body.christmas-theme .pixel-crown-icon {
+  position: relative;
+}
+
+.xmas-logo-santa-hat {
+  position: absolute;
+  top: -10px;
+  left: -3px;
+  width: 20px;
+  height: 14px;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.75));
+}
+
+.xmas-edition-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  margin-left: 4px;
+  font-family: var(--pixel-font);
+  font-size: 6px;
+  color: #ffd600;
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  border: 1px solid rgba(255, 214, 0, 0.75);
+  border-radius: 4px;
+  letter-spacing: 0.4px;
+  text-shadow: 0 1px 0 #000;
+  box-shadow: 0 0 8px rgba(220, 38, 38, 0.35);
+  vertical-align: middle;
+}
+
+body.christmas-theme .topbar-btn {
+  border-color: rgba(255, 214, 0, 0.32);
+}
+body.christmas-theme .topbar-btn:hover {
+  border-color: rgba(255, 214, 0, 0.8);
+  box-shadow: 0 0 10px rgba(255, 214, 0, 0.28);
+}
+
+body.christmas-theme .topbar-btn.xmas-coop-btn {
+  color: #fff;
+  background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+  border-color: #fca5a5;
+  box-shadow: 0 2px 0 #450a0a, 0 0 10px rgba(220, 38, 38, 0.32);
+  animation: xmasCoopPulse 2.8s ease-in-out infinite;
+}
+
+body.christmas-theme .topbar-btn.xmas-coop-btn:hover {
+  color: #fff;
+  background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+  border-color: #ffd600;
+  box-shadow: 0 2px 0 #450a0a, 0 0 14px rgba(239, 68, 68, 0.5);
+}
+
+body.christmas-theme .topbar-btn.xmas-coop-btn .btn-label {
+  font-size: 7px;
+}
+
+body.christmas-theme .mobile-dropdown-dock .dropdown-item.xmas-coop-btn {
+  color: #fff;
+  background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+  border-color: #fca5a5;
+  box-shadow: 0 0 8px rgba(220, 38, 38, 0.3);
+  animation: xmasCoopPulse 2.8s ease-in-out infinite;
+}
+
+body.christmas-theme .mobile-dropdown-dock .dropdown-item.xmas-coop-btn:hover,
+body.christmas-theme .mobile-dropdown-dock .dropdown-item.xmas-coop-btn:active {
+  color: #fff;
+  background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+  border-color: #ffd600;
+}
+
+@keyframes xmasCoopPulse {
+  0%, 100% { box-shadow: 0 2px 0 #450a0a, 0 0 8px rgba(220, 38, 38, 0.25); }
+  50% { box-shadow: 0 2px 0 #450a0a, 0 0 13px rgba(239, 68, 68, 0.48); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.christmas-theme .topbar-btn.xmas-coop-btn,
+  body.christmas-theme .mobile-dropdown-dock .dropdown-item.xmas-coop-btn {
+    animation: none;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   2. GABINETE DO ARCADE & CONTROLES
+   ---------------------------------------------------------------------------- */
+body.christmas-theme .game-cabinet {
+  border-color: #b91c1c;
+  box-shadow:
+    0 0 0 2px rgba(21, 128, 61, 0.75),
+    0 0 24px rgba(168, 85, 247, 0.28),
+    0 14px 34px rgba(0, 0, 0, 0.7);
+}
+
+/* Neve acumulada no topo do gabinete */
+body.christmas-theme .game-cabinet::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(248, 250, 252, 0.9) 0px,
+    rgba(248, 250, 252, 0.9) 18px,
+    rgba(186, 230, 253, 0.7) 18px,
+    rgba(186, 230, 253, 0.7) 30px
+  );
+  z-index: 30;
+  pointer-events: none;
+}
+
+body.christmas-theme .touch-ctrl-btn {
+  border-color: rgba(21, 128, 61, 0.65);
+  box-shadow: 0 4px 0 #120e24, inset 0 2px 0 rgba(248, 250, 252, 0.3);
+}
+body.christmas-theme .touch-ctrl-btn.jump-btn {
+  border-color: #38bdf8;
+}
+body.christmas-theme .touch-ctrl-btn.skill-btn {
+  border-color: #ffd600;
+  box-shadow: 0 4px 0 #1a1230, 0 0 14px rgba(255, 214, 0, 0.32), inset 0 2px 0 rgba(248, 250, 252, 0.3);
+}
+
+/* ----------------------------------------------------------------------------
+   3. PAINÉIS (ELENCO, RANKING, CHAT DA TROPA, PAUSA)
+   ---------------------------------------------------------------------------- */
+body.christmas-theme .box-card {
+  border-color: rgba(21, 128, 61, 0.8);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(220, 38, 38, 0.35),
+    inset 0 2px 0 rgba(248, 250, 252, 0.45);
+  position: relative;
+}
+
+body.christmas-theme .box-card .card-header {
+  border-bottom: 1px solid rgba(255, 214, 0, 0.28);
+}
+
+body.christmas-theme .box-card .card-title {
+  color: #f8fafc;
+  text-shadow: 0 0 8px rgba(255, 214, 0, 0.28);
+}
+
+body.christmas-theme .box-card .card-title::after {
+  content: ' ❄';
+  color: #38bdf8;
+  font-size: 11px;
+}
+
+/* Moldura dourada festiva no personagem selecionado do Elenco */
+body.christmas-theme .friend-card.active {
+  border-color: #ffd600 !important;
+  box-shadow:
+    0 0 0 2px rgba(220, 38, 38, 0.65),
+    0 0 16px rgba(255, 214, 0, 0.4) !important;
+  background: linear-gradient(180deg, rgba(153, 27, 27, 0.28) 0%, rgba(21, 128, 61, 0.22) 100%) !important;
+}
+
+body.christmas-theme .btn-arcade:not(.secondary):not(.danger) {
+  background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+  border-color: #ffd600;
+  color: #ffffff;
+  box-shadow: 0 3px 0 #450a0a, 0 0 12px rgba(255, 214, 0, 0.3);
+}
+body.christmas-theme .btn-arcade:not(.secondary):not(.danger):hover {
+  background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+  box-shadow: 0 3px 0 #450a0a, 0 0 16px rgba(255, 214, 0, 0.5);
+}
+body.christmas-theme .btn-arcade.secondary {
+  border-color: rgba(34, 197, 94, 0.7);
+}
+
+body.christmas-theme .ranking-tab-btn.active {
+  border-color: var(--xmas-gold);
+  box-shadow: 0 0 8px rgba(255, 214, 0, 0.28);
+}
+
+/* Chat da Tropa com fundo natalino escuro + borda de neve/gelo */
+body.christmas-theme .tropa-chat-panel {
+  border: 2px solid rgba(21, 128, 61, 0.8);
+  background: linear-gradient(180deg, #10241c 0%, #190e26 52%, #240c18 100%);
+  box-shadow:
+    -4px 0 24px rgba(0, 0, 0, 0.6),
+    inset 0 2px 0 rgba(248, 250, 252, 0.55);
+}
+
+body.christmas-theme .chat-header {
+  background: linear-gradient(90deg, rgba(153, 27, 27, 0.65) 0%, rgba(23, 20, 36, 0.95) 55%, rgba(21, 128, 61, 0.55) 100%);
+  border-bottom: 2px solid rgba(255, 214, 0, 0.35);
+  position: relative;
+}
+
+/* Pingentes de gelo sutis abaixo do cabeçalho do Chat */
+body.christmas-theme .chat-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(224, 242, 254, 0.7) 0px,
+    rgba(224, 242, 254, 0.7) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  pointer-events: none;
+}
+
+body.christmas-theme .chat-send-btn {
+  background: linear-gradient(180deg, #15803d 0%, #14532d 100%);
+  border-color: #ffd600;
+}
+
+/* Menu de Pausa */
+body.christmas-theme .pause-box {
+  border: 2px solid #ffd600;
+  box-shadow:
+    0 0 0 3px rgba(220, 38, 38, 0.5),
+    0 18px 44px rgba(0, 0, 0, 0.85);
+}
+body.christmas-theme .pause-title::before { content: '🎄 '; }
+body.christmas-theme .pause-title::after { content: ' 🎄'; }
+
+/* ----------------------------------------------------------------------------
+   4. OVERLAY INICIAL E TELA DE RESULTADO (FIM DA CORRIDA)
+   ---------------------------------------------------------------------------- */
+body.christmas-theme .overlay-box {
+  border: 2px solid rgba(255, 214, 0, 0.7);
+  box-shadow:
+    0 0 0 2px rgba(220, 38, 38, 0.45),
+    0 12px 34px rgba(0, 0, 0, 0.85);
+}
+
+body.christmas-theme .overlay-box.xmas-gameover-frame {
+  border: 3px solid #ffd600;
+  box-shadow:
+    0 0 0 3px rgba(220, 38, 38, 0.7),
+    0 0 0 6px rgba(21, 128, 61, 0.65),
+    0 0 28px rgba(255, 214, 0, 0.32),
+    0 16px 40px rgba(0, 0, 0, 0.9);
+}
+
+body.christmas-theme .overlay-box.xmas-gameover-frame .overlay-avatar-preview {
+  border: 2px solid #ffd600;
+  border-radius: 10px;
+  background: radial-gradient(circle, rgba(21, 128, 61, 0.35) 0%, rgba(16, 12, 32, 0.9) 100%);
+  box-shadow: 0 0 12px rgba(255, 214, 0, 0.25);
+}
+
+.xmas-result-banner {
+  display: none;
+  margin: 4px auto 8px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-family: var(--pixel-font);
+  font-size: 8px;
+  line-height: 1.4;
+  color: #fef08a;
+  background: linear-gradient(90deg, rgba(153, 27, 27, 0.9), rgba(21, 128, 61, 0.9));
+  border: 1px solid #ffd600;
+  text-shadow: 0 1px 0 #000;
+  box-shadow: 0 0 12px rgba(255, 214, 0, 0.25);
+}
+.xmas-result-banner.visible {
+  display: inline-block;
+}
+
+/* Partículas de clique natalinas */
+.xmas-click-sparkle {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  pointer-events: none;
+  z-index: 99999;
+  border-radius: 1px;
+  animation: xmasClickPop 0.42s ease-out forwards;
+}
+@keyframes xmasClickPop {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, -18px)) scale(0.4); }
+}
+
+/* ----------------------------------------------------------------------------
+   5. RESPONSIVIDADE MOBILE
+   ---------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .xmas-edition-pill {
+    font-size: 5.5px;
+    padding: 2px 4px;
+  }
+  .xmas-lights-strip {
+    left: 8px;
+    right: 8px;
+    bottom: -5px;
+  }
+  .xmas-bulb {
+    width: 5px;
+    height: 6px;
+  }
+  .xmas-result-banner {
+    font-size: 7px;
+    padding: 4px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .xmas-edition-pill {
+    display: none;
+  }
+  .xmas-logo-santa-hat {
+    top: -8px;
+    left: -2px;
+    width: 17px;
+    height: 12px;
+  }
+}

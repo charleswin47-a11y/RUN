@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="christmas-theme.css">
 
 <style>
   :root {
@@ -48,34 +49,34 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 8px 6px 26px;
+    padding: max(10px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
   }
 
   .container {
     width: min(960px, 100%);
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
   }
 
   /* ==========================================================================
      TOPBAR INDIE PROFISSIONAL RETRO ARCADE — A GRANDE FAMÍLIA GAME
-     Estética de jogo indie publicado: alinhamento perfeito, altura compacta,
-     fundo roxo quase preto (#110b22), bordas discretas (#362854) e botões consistentes.
+     Layout respirável, alinhado verticalmente e adaptável sem espremer botões.
      ========================================================================== */
   header.indie-topbar {
     width: 100%;
-    min-height: 46px;
-    height: 46px;
-    padding: 0 12px;
+    min-height: 50px;
+    height: auto;
+    padding: 8px 14px;
     background: radial-gradient(ellipse at 50% -10%, #221842 0%, #100b20 100%);
     border: 1px solid #382a5c;
-    border-radius: 8px;
+    border-radius: 10px;
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07);
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px 14px;
     position: relative;
     z-index: 100;
     box-sizing: border-box;
@@ -93,15 +94,15 @@
   }
   .topbar-center {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     justify-content: center;
-    flex: 1;
-    max-width: 480px;
+    flex: 1 1 auto;
   }
   .topbar-right {
     flex-shrink: 0;
-    gap: 6px;
+    gap: 8px;
     justify-content: flex-end;
   }
 
@@ -367,6 +368,7 @@
     align-items: center;
     gap: 8px;
     padding: 7px 10px;
+    min-height: 44px;
     background: #1e163b;
     border: 1px solid #3a2b5e;
     border-radius: 5px;
@@ -916,18 +918,21 @@
     margin-top: 5px;
   }
 
-  /* Modal de Pausa Específico */
+  /* Modal de Pausa e Modais de Sistema — Centralizados na Viewport Real (Sem Cortes) */
   .pause-overlay {
-    position: absolute;
+    position: fixed;
     inset: 0;
-    background: rgba(8, 6, 16, 0.92);
-    backdrop-filter: blur(5px);
+    background: rgba(8, 6, 16, 0.86);
+    backdrop-filter: blur(6px);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 16px;
-    z-index: 40;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    z-index: 9999;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
     transition: opacity 0.2s ease;
   }
   .pause-overlay.hidden {
@@ -937,17 +942,30 @@
     background: #1c1730;
     border: 3px solid var(--accent-yellow);
     border-radius: 14px;
-    padding: 22px;
-    max-width: 380px;
-    width: 90%;
+    padding: 20px 22px;
+    max-width: 400px;
+    width: min(400px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    margin: auto;
     text-align: center;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.92), 0 0 24px rgba(168, 85, 247, 0.25);
+    box-sizing: border-box;
+    animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .pause-box::-webkit-scrollbar {
+    width: 5px;
+  }
+  .pause-box::-webkit-scrollbar-thumb {
+    background: var(--panel-border);
+    border-radius: 3px;
   }
   .pause-title {
     font-family: var(--pixel-font);
-    font-size: 16px;
+    font-size: clamp(13px, 3.2vw, 16px);
     color: var(--accent-yellow);
-    margin: 0 0 16px;
+    margin: 0 0 10px;
+    line-height: 1.4;
   }
   .pause-actions {
     display: flex;
@@ -955,12 +973,12 @@
     gap: 10px;
   }
 
-  /* Controles Mobile na tela — Ergonômicos, Grandes e 100% Fora da Pista */
+  /* Controles Principais — Equilibrados, Grandes e Fora da Pista */
   .mobile-controls {
     display: grid;
-    grid-template-columns: 1fr 1.15fr 1.35fr;
-    gap: 8px;
-    margin-top: 6px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 2px;
     touch-action: manipulation;
   }
 
@@ -1027,25 +1045,32 @@
   /* Painéis Inferiores */
   .panels-grid {
     display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
-    gap: 10px;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 14px;
+    align-items: stretch;
   }
 
   .box-card {
     background: var(--panel-bg);
     border: 2px solid var(--panel-border);
     border-radius: 14px;
-    padding: 12px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    padding: 14px 16px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
   }
 
   .card-header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 8px;
+    gap: 8px;
+    margin-bottom: 10px;
     border-bottom: 2px solid #2f2948;
-    padding-bottom: 6px;
+    padding-bottom: 8px;
   }
 
   .card-title {
@@ -1056,6 +1081,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
+    line-height: 1.4;
   }
 
   .friends-carousel {
@@ -1546,14 +1572,24 @@
     display: none !important;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 900px) {
     .panels-grid {
       grid-template-columns: 1fr;
+      gap: 14px;
     }
+    .desktop-quick-tools {
+      display: none;
+    }
+    .topbar-btn.mobile-more-btn {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 768px) {
     .friends-carousel {
-      grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
-      max-height: 240px;
-      gap: 6px;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      max-height: 250px;
+      gap: 8px;
     }
     .arcade-hud {
       top: 4px;
@@ -1597,47 +1633,41 @@
       display: none !important;
     }
     body {
-      padding: 4px 4px 18px;
+      padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
     }
     header.indie-topbar {
-      padding: 0 6px;
-      gap: 4px;
-      height: 38px;
-      min-height: 38px;
+      padding: 6px 8px;
+      gap: 6px;
+      height: auto;
+      min-height: 42px;
     }
     .brand-title-box .brand-badge {
       display: none;
     }
-    .desktop-quick-tools {
-      display: none;
-    }
-    .topbar-btn.mobile-more-btn {
-      display: inline-flex;
-    }
     .topbar-center {
-      gap: 3px;
-      flex: 1;
+      gap: 5px;
+      flex: 1 1 auto;
       justify-content: center;
     }
     .topbar-btn {
       font-size: 7px;
-      padding: 0 6px;
-      height: 28px;
-      min-height: 28px;
-      gap: 3px;
+      padding: 0 7px;
+      height: 30px;
+      min-height: 30px;
+      gap: 4px;
     }
     .topbar-indicator.online-indicator {
       font-size: 7px;
-      padding: 0 6px;
-      height: 28px;
-      gap: 3px;
+      padding: 0 7px;
+      height: 30px;
+      gap: 4px;
     }
     .topbar-btn .btn-icon svg {
-      width: 11px;
-      height: 11px;
+      width: 12px;
+      height: 12px;
     }
     .touch-ctrl-btn {
-      min-height: 52px;
+      min-height: 54px;
       padding: 10px 4px;
       font-size: clamp(9px, 2.8vw, 11px);
     }
@@ -1645,17 +1675,110 @@
       display: none; /* Oculta teclas de teclado nos botões touch do celular */
     }
     .mobile-controls {
-      gap: 6px;
-      margin-top: 5px;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .topbar-center .profile-btn,
+    .topbar-center .rank-btn,
+    .topbar-center .chat-btn,
+    .topbar-right .topbar-btn {
+      min-width: 44px;
+      min-height: 44px;
+    }
+    .topbar-center .profile-btn,
+    .topbar-center .rank-btn,
+    .topbar-center .chat-btn {
+      width: 44px;
+      height: 44px;
+    }
+    .ranking-tab-btn,
+    #mainPlayBtn,
+    #openNickModalBtn,
+    .chat-collapse-btn,
+    .chat-send-btn {
+      min-height: 44px;
+    }
+    .chat-collapse-btn {
+      width: 44px;
+      min-width: 44px;
+      flex: 0 0 44px;
+    }
+    .pause-overlay button {
+      min-height: 44px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    header.indie-topbar {
+      z-index: 10001;
+    }
+    .game-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    }
+    .overlay-box {
+      max-height: calc(100dvh - 32px);
+      padding: 14px 16px;
+      width: min(440px, 100%);
     }
   }
 
   @media (max-width: 480px) {
     header.indie-topbar {
-      height: 36px;
-      min-height: 36px;
-      padding: 0 4px;
-      gap: 2px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      height: auto;
+      min-height: 0;
+      padding: 6px 8px;
+      gap: 5px 8px;
+    }
+    .topbar-left {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .topbar-center {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      width: 100%;
+      min-width: 0;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .topbar-center .profile-btn .btn-label,
+    .topbar-center .rank-btn .btn-label,
+    .topbar-center .chat-btn .btn-label {
+      display: none;
+    }
+    .topbar-center .profile-btn,
+    .topbar-center .rank-btn,
+    .topbar-center .chat-btn {
+      width: 44px;
+      min-width: 44px;
+      height: 44px;
+      min-height: 44px;
+      padding: 0;
+      gap: 0;
+    }
+    .topbar-center .online-indicator {
+      height: 44px;
+    }
+    .topbar-right {
+      grid-column: 2;
+      grid-row: 1;
+      gap: 5px;
+    }
+    .topbar-right .topbar-btn {
+      height: 44px;
+      min-height: 44px;
+    }
+    .topbar-right .mobile-more-btn {
+      width: 44px;
+      min-width: 44px;
+      padding: 0;
     }
     .brand-name {
       display: none; /* No celular estreito, mantém a coroa pixel art para ganhar espaço máximo */
@@ -1664,14 +1787,99 @@
       font-size: 6.5px;
     }
     .topbar-btn {
-      padding: 0 4px;
-      height: 27px;
-      min-height: 27px;
+      padding: 0 6px;
+      height: 29px;
+      min-height: 29px;
     }
     .topbar-indicator.online-indicator {
-      padding: 0 4px;
-      height: 27px;
+      padding: 0 6px;
+      height: 40px;
       font-size: 6.5px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .arcade-hud {
+      flex-wrap: wrap !important;
+      gap: 3px;
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 500px) and (max-width: 900px) {
+    body {
+      padding: max(4px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom));
+    }
+    .container {
+      gap: 6px;
+    }
+    header.indie-topbar {
+      display: flex;
+      flex-wrap: nowrap;
+      min-height: 0;
+      padding: 4px 8px;
+      gap: 4px;
+    }
+    .topbar-left {
+      display: none;
+    }
+    .topbar-center {
+      width: auto;
+      min-width: 0;
+      flex: 1 1 auto;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      gap: 4px;
+    }
+    .topbar-center .profile-btn .btn-label,
+    .topbar-center .rank-btn .btn-label,
+    .topbar-center .chat-btn .btn-label {
+      display: none;
+    }
+    .topbar-center .profile-btn,
+    .topbar-center .rank-btn,
+    .topbar-center .chat-btn,
+    .topbar-right .topbar-btn {
+      height: 44px;
+      min-height: 44px;
+    }
+    .topbar-center .profile-btn,
+    .topbar-center .rank-btn,
+    .topbar-center .chat-btn {
+      width: 44px;
+      min-width: 44px;
+      padding: 0;
+    }
+    .topbar-center .online-indicator {
+      height: 44px;
+    }
+    .topbar-right {
+      flex-shrink: 0;
+      gap: 4px;
+    }
+    .topbar-right .mobile-more-btn {
+      width: 44px;
+      min-width: 44px;
+      padding: 0;
+    }
+    .ranking-tab-btn,
+    #mainPlayBtn,
+    #openNickModalBtn,
+    .chat-collapse-btn,
+    .chat-send-btn,
+    .pause-overlay button {
+      min-height: 44px;
+    }
+    .chat-collapse-btn {
+      width: 44px;
+      min-width: 44px;
+      flex: 0 0 44px;
+    }
+    .game-cabinet {
+      width: min(100%, calc((100dvh - 145px) * 3));
+      align-self: center;
+    }
+    .game-tips {
+      display: none;
     }
   }
 
@@ -2252,9 +2460,9 @@
           <span class="btn-label hide-mobile">SOM</span>
         </button>
 
-        <button class="topbar-btn tool-btn next-btn" id="passPhoneBtn" title="Passar a vez para o próximo amigo">
-          <span class="btn-icon"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path d="M3 1h3v2H4v2h2v2H1V1h2zm10 0h2v6h-6V5h2V3h-2V1h4zm-7 8h6v6h-2v-2h-2v2H6V9zm-5 6H1V9h6v2H5v2h2v2H1z"/></svg></span>
-          <span class="btn-label hide-mobile">PRÓXIMO</span>
+        <button class="topbar-btn tool-btn next-btn xmas-coop-btn" id="passPhoneBtn" title="Abrir o novo jogo cooperativo">
+          <span class="btn-icon"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path d="M2 3h12v8H9l-2 2v-2H2V3zm2 2v2h2V5H4zm6 0v2h2V5h-2zM7 5h2v2H7V5zm-3 3h8v1H4V8z"/></svg></span>
+          <span class="btn-label">NOVO JOGO COOP</span>
         </button>
 
         <button class="topbar-btn tool-btn fs-btn" id="headerFullscreenBtn" title="Ativar/Desativar Tela Cheia">
@@ -2275,9 +2483,9 @@
         <span id="mobileAudioIcon" class="btn-icon"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path d="M1 5h3l4-4v14l-4-4H1V5zm9 0h1v6h-1V5zm2-2h1v10h-1V3zm2-2h1v14h-1V1z"/></svg></span>
         <span id="mobileAudioLabel">SOM LIGADO</span>
       </button>
-      <button class="dropdown-item" id="mobilePassPhone">
-        <span class="btn-icon"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path d="M3 1h3v2H4v2h2v2H1V1h2zm10 0h2v6h-6V5h2V3h-2V1h4zm-7 8h6v6h-2v-2h-2v2H6V9zm-5 6H1V9h6v2H5v2h2v2H1z"/></svg></span>
-        <span>PASSAR A VEZ</span>
+      <button class="dropdown-item xmas-coop-btn" id="mobilePassPhone">
+        <span class="btn-icon"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path d="M2 3h12v8H9l-2 2v-2H2V3zm2 2v2h2V5H4zm6 0v2h2V5h-2zM7 5h2v2H7V5zm-3 3h8v1H4V8z"/></svg></span>
+        <span>NOVO JOGO COOP</span>
       </button>
       <button class="dropdown-item" id="mobileFullscreenToggle">
         <span class="btn-icon"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path d="M1 1h5v2H3v3H1V1zm9 0h5v5h-2V3h-3V1zM3 13h3v2H1v-5h2v3zm10-3h2v5h-5v-2h3v-3z"/></svg></span>
@@ -2431,9 +2639,6 @@
           <button class="btn-arcade" id="mainPlayBtn">
             <span class="pixel-btn-icon"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M3 1h2v2h2v2h2v2h2v2h-2v2h-2v2H5v2H3V1z"/></svg></span> INICIAR CORRIDA
           </button>
-          <button class="btn-arcade secondary" id="nextFriendOverlayBtn">
-            <span class="pixel-btn-icon"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M3 2h4v4H3V2zm6 2h4v4H9V4zM1 7h8v3H1V7zm7 2h7v3H8V9zm-7 4h14v2H1v-2z"/></svg></span> PASSAR A VEZ
-          </button>
         </div>
       </div>
     </div>
@@ -2537,8 +2742,11 @@
       <!-- Configuração de Servidor Customizado (Render / Nuvem) -->
       <div style="margin-bottom:14px;text-align:left;">
         <label style="font-size:8px;color:#cbd5e1;display:block;margin-bottom:4px;font-family:var(--pixel-font);">SERVIDOR REMOTO / RENDER (OPCIONAL):</label>
-        <input type="text" id="customServerInput" class="input-retro" style="width:100%;font-size:10px;padding:6px;font-family:monospace;" placeholder="Ex: https://amigos-run.onrender.com">
-        <span style="font-size:7.5px;color:#857f9d;display:block;margin-top:3px;">Deixe vazio para detecção automática (localhost:3000 ou nuvem).</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <input type="text" id="customServerInput" class="input-retro" style="flex:1;font-size:10px;padding:6px;font-family:monospace;" placeholder="Ex: https://run-1-k6ko.onrender.com">
+          <button type="button" id="testServerBtn" class="btn-arcade" style="padding:6px 10px;font-size:8px;white-space:nowrap;background:#3b82f6;border-color:#60a5fa;">TESTAR</button>
+        </div>
+        <span id="serverTestFeedback" style="font-size:7.5px;color:#857f9d;display:block;margin-top:3px;">Deixe vazio para detecção automática (localhost:3000 ou nuvem).</span>
       </div>
 
       <div class="pause-actions" style="display:flex;gap:8px;">
@@ -2600,6 +2808,7 @@
 
 </div> <!-- Fecha super-layout-wrapper -->
 
+<script src="christmas-theme.js"></script>
 <script>
 /**
  * A GRANDE FAMÍLIA GAME — MOTOR DE JOGO AVANÇADO
@@ -2919,6 +3128,8 @@
   const modalOnlineStatusText = document.getElementById('modalOnlineStatusText');
   const modalServerHostText = document.getElementById('modalServerHostText');
   const customServerInput = document.getElementById('customServerInput');
+  const testServerBtn = document.getElementById('testServerBtn');
+  const serverTestFeedback = document.getElementById('serverTestFeedback');
   const nicknameSaveBtn = document.getElementById('nicknameSaveBtn');
   const nicknameCancelBtn = document.getElementById('nicknameCancelBtn');
   const globalRecordBanner = document.getElementById('globalRecordBanner');
@@ -5980,6 +6191,10 @@
       drawPixelRect(targetCtx, x + 14, y - 4, 4, 4, color); // Joia ciano
       drawPixelRect(targetCtx, x + 15, y - 3, 2, 2, '#ffffff');
     }
+
+    if (window.ChristmasTheme) {
+      window.ChristmasTheme.drawCharacterGear(targetCtx, friend, x, y, isDucking, typeof frameCount !== 'undefined' ? frameCount : 0);
+    }
   }
 
   function renderClarinhaDance(targetCtx, x, y, friend, frameNum) {
@@ -6312,14 +6527,12 @@
         }
       } catch (_) {}
     }
-    // Se acessado localmente via file:// ou Live Server em outra porta, aponta para http://localhost:3000
+    // Em HTTP local, usa a mesma porta do servidor que entregou o jogo.
     if (window.location.protocol === 'file:') {
       return 'http://localhost:3000';
     }
     if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-      if (window.location.port && window.location.port !== '3000') {
-        return `http://${window.location.hostname}:3000`;
-      }
+      return window.location.origin;
     }
     // Em produção no Render (HTTPS) ou porta padrão, usa a mesma origem
     return window.location.origin;
@@ -6945,10 +7158,38 @@
     }
   }
 
+  let isPingingWakeUp = false;
+  async function tryPingWakeUp() {
+    if (isPingingWakeUp) return;
+    isPingingWakeUp = true;
+    try {
+      const url = getOnlineApiUrl('/api/status');
+      console.log('[Online] Enviando ping HTTP para acordar backend no Render:', url);
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 12000);
+      const res = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+      clearTimeout(timer);
+      if (res.ok) {
+        console.log('[Online] Servidor HTTP respondeu! Conectando WebSocket imediatamente...');
+        if (!onlineSocket || onlineSocket.readyState !== WebSocket.OPEN) {
+          connectWebSocket();
+        }
+      }
+    } catch (e) {
+      console.warn('[Online] Servidor ainda não respondeu ao ping HTTP (pode estar acordando):', e.message);
+    } finally {
+      isPingingWakeUp = false;
+    }
+  }
+
   function scheduleWsReconnect() {
     if (socketReconnectTimer) clearTimeout(socketReconnectTimer);
     wsReconnectAttempts++;
     updateOnlineState('RECONNECTING');
+
+    // Desperta servidor em nuvem se estiver dormindo no Render
+    tryPingWakeUp();
+
     const baseDelay = Math.min(15000, 1000 * Math.pow(1.8, Math.min(wsReconnectAttempts - 1, 4)));
     const jitter = Math.random() * 800;
     const delay = Math.round(baseDelay + jitter);
@@ -7244,6 +7485,57 @@
     });
   }
 
+  async function testServerConnection() {
+    if (!customServerInput || !serverTestFeedback) return;
+    const rawVal = customServerInput.value.trim();
+    if (!rawVal) {
+      serverTestFeedback.innerHTML = 'ℹ️ Campo vazio: usando detecção automática (' + escapeHtml(getEffectiveServerOrigin()) + ')';
+      serverTestFeedback.style.color = '#93c5fd';
+      return;
+    }
+    serverTestFeedback.innerHTML = '⏳ Testando conexão com ' + escapeHtml(rawVal) + '...';
+    serverTestFeedback.style.color = '#facc15';
+
+    try {
+      let targetOrigin = rawVal.replace(/\/+$/, '');
+      if (!targetOrigin.startsWith('http://') && !targetOrigin.startsWith('https://')) {
+        targetOrigin = 'https://' + targetOrigin;
+      }
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+      const res = await fetch(`${targetOrigin}/api/status`, { signal: controller.signal, cache: 'no-store' });
+      clearTimeout(timeoutId);
+
+      if (res.ok) {
+        const json = await res.json();
+        serverTestFeedback.innerHTML = `🟢 SUCESSO! Servidor Web Node.js online (${json.onlineCount || 0} jogadores).`;
+        serverTestFeedback.style.color = '#34d399';
+      } else if (res.status === 404) {
+        serverTestFeedback.innerHTML = `⚠️ Erro 404: Este endereço é um "Static Site" no Render. O backend precisa ser um "Web Service" Node.js.`;
+        serverTestFeedback.style.color = '#f87171';
+      } else {
+        serverTestFeedback.innerHTML = `⚠️ Servidor respondeu com código HTTP ${res.status}.`;
+        serverTestFeedback.style.color = '#fb923c';
+      }
+    } catch (err) {
+      if (err.name === 'AbortError') {
+        serverTestFeedback.innerHTML = `⏳ O servidor está demorando para responder (no plano grátis do Render, pode estar acordando, aguarde ~40s).`;
+        serverTestFeedback.style.color = '#facc15';
+      } else {
+        serverTestFeedback.innerHTML = `🔴 Falha na conexão: ${escapeHtml(err.message || 'Endereço inalcançável')}.`;
+        serverTestFeedback.style.color = '#f87171';
+      }
+    }
+  }
+
+  if (testServerBtn) {
+    testServerBtn.onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      testServerConnection();
+    };
+  }
+
   if (headerGlobalRankBtn) {
     headerGlobalRankBtn.onclick = () => {
       setLeaderboardTab('global');
@@ -7278,6 +7570,23 @@
   }
 
   function drawSkyAndEnvironment() {
+    if (window.ChristmasTheme && window.ChristmasTheme.enabled && window.ChristmasTheme.drawChristmasWorld(ctx, {
+      GROUND_Y,
+      stars,
+      clouds,
+      CITY_SKYLINE,
+      bgScrollMountains,
+      bgScrollSkyline,
+      bgScrollHills,
+      bgScrollPoles,
+      bgScrollCurb,
+      bgScrollRoad,
+      bgScrollPebbles,
+      frameCount
+    })) {
+      return;
+    }
+
     const cyclePhase = dayCycleTime % 1.0;
 
     // 1. Céu & Paletas com Interpolação Contínua Suave (Zero cortes bruscos)
@@ -7891,6 +8200,10 @@
       drawPixelRect(ctx, ox - 4, oy + o.h - 10, 4, 4, '#ec4899'); // flor
       drawPixelRect(ctx, ox + o.w, oy + o.h - 12, 4, 4, '#4ade80'); // folha
     }
+
+    if (window.ChristmasTheme) {
+      window.ChristmasTheme.drawObstacleDecor(ctx, o, frameCount);
+    }
   }
 
   /**
@@ -8314,6 +8627,10 @@
     // Inicia sessão online persistente no backend (anti-cheat & validação)
     startOnlineSession();
 
+    if (window.ChristmasTheme) {
+      window.ChristmasTheme.onGameStart();
+    }
+
     player.y = GROUND_Y - player.standHeight;
     player.vy = 0;
     player.onGround = true;
@@ -8373,7 +8690,9 @@
       currentGameState = GAME_STATE.PLAYING;
       pauseOverlay.classList.add('hidden');
       lastTime = performance.now(); // Previne pulo de física após pausa
-      animationFrameId = requestAnimationFrame(gameLoop);
+      if (!animationFrameId) {
+        animationFrameId = requestAnimationFrame(gameLoop);
+      }
     } else {
       // No MENU ou GAME_OVER: abre e fecha o menu de opções / volume
       if (pauseOverlay.classList.contains('hidden')) {
@@ -8434,8 +8753,11 @@
     onFriendSelected();
     gameOverlay.classList.remove('hidden');
     mainPlayBtn.innerHTML = '<span>▶</span> INICIAR CORRIDA';
-    nextFriendOverlayBtn.innerHTML = `<span class="pixel-btn-icon">${PIXEL_ICONS.roster}</span> TROCAR AMIGO`;
-    draw();
+    if (nextFriendOverlayBtn) {
+      nextFriendOverlayBtn.innerHTML = `<span class="pixel-btn-icon">${PIXEL_ICONS.roster}</span> TROCAR AMIGO`;
+    }
+    lastTime = performance.now();
+    animationFrameId = requestAnimationFrame(gameLoop);
   }
 
   function handlePlayerDeath() {
@@ -8542,14 +8864,31 @@
     if (overlayQuote) overlayQuote.style.display = 'none';
 
     mainPlayBtn.innerHTML = `<span class="pixel-btn-icon">${PIXEL_ICONS.cycle}</span> JOGAR NOVAMENTE`;
-    nextFriendOverlayBtn.innerHTML = `<span class="pixel-btn-icon">${PIXEL_ICONS.roster}</span> PASSAR A VEZ`;
     gameOverlay.classList.remove('hidden');
+
+    if (window.ChristmasTheme) {
+      window.ChristmasTheme.onGameOver();
+    }
 
     draw();
   }
 
   function gameLoop(now) {
-    if (currentGameState !== GAME_STATE.PLAYING) return;
+    if (currentGameState !== GAME_STATE.PLAYING) {
+      const rawDt = (now - lastTime) / 16.67;
+      const dt = Math.min(Math.max(rawDt, 0.2), 2.0);
+      lastTime = now;
+      frameCount += dt * 0.55;
+      if (currentGameState === GAME_STATE.MENU) {
+        clouds.forEach(c => {
+          c.x -= c.speed * 0.35 * dt;
+          if (c.x < -120) c.x = 1040;
+        });
+      }
+      draw();
+      animationFrameId = requestAnimationFrame(gameLoop);
+      return;
+    }
 
     // Delta-time suavizado e protegido contra oscilações e engasgos de FPS
     const rawDt = (now - lastTime) / 16.67;
@@ -8827,10 +9166,20 @@
     // Partículas
     particles.draw(ctx);
 
+    // Neve distante/média atrás do personagem
+    if (window.ChristmasTheme) {
+      window.ChristmasTheme.updateAndDrawSnowBack(ctx, currentGameState === GAME_STATE.PLAYING ? 1 : 0.45);
+    }
+
     // Jogador com seu Estado de Animação
     const currentFriend = getCurrentFriend();
     const drawY = player.isDucking ? (GROUND_Y - player.duckHeight) : player.y;
     renderFriendSprite(ctx, currentFriend, player.x, drawY, player.animState, frameCount);
+
+    // Neve próxima da câmera na frente do personagem
+    if (window.ChristmasTheme) {
+      window.ChristmasTheme.drawSnowFront(ctx);
+    }
 
 
     if (screenShake > 0) {
@@ -9016,7 +9365,7 @@
       e.stopPropagation();
       if (mobileDropdownDock) mobileDropdownDock.classList.add('hidden');
       if (mobileMoreBtn) mobileMoreBtn.setAttribute('aria-expanded', 'false');
-      passToNextFriend();
+      window.location.href = 'https://run-3-xb54.onrender.com';
     };
   }
 
@@ -9031,8 +9380,12 @@
 
   // Botões de UI
   mainPlayBtn.onclick = () => { sfx.init(); startGame(); };
-  nextFriendOverlayBtn.onclick = passToNextFriend;
-  passPhoneBtn.onclick = passToNextFriend;
+  if (nextFriendOverlayBtn) nextFriendOverlayBtn.onclick = null;
+  if (passPhoneBtn) {
+    passPhoneBtn.onclick = () => {
+      window.location.href = 'https://run-3-xb54.onrender.com';
+    };
+  }
   headerPauseBtn.onclick = togglePause;
   pauseResumeBtn.onclick = togglePause;
   pauseRestartBtn.onclick = startGame;
@@ -9097,6 +9450,9 @@
     if (pauseVolumeLabel) {
       pauseVolumeLabel.textContent = `${Math.round(audio.masterVolume * 100)}%`;
     }
+    if (window.ChristmasTheme) {
+      window.ChristmasTheme.onMuteChanged(audio.isMuted);
+    }
   }
 
   audioToggleBtn.onclick = () => {
@@ -9135,24 +9491,33 @@
     };
   }
 
-  resetLeaderboardBtn.onclick = () => {
-    if (confirm('Deseja zerar os recordes da galera neste navegador?')) {
-      scores = [];
-      saveLocal('amigos_run_scores_v3', scores);
-      renderLeaderboard();
-      updateBestDisplay();
-      renderFriendsCarousel();
-      showToast('RECORDES ZERADOS!');
-    }
-  };
+  if (resetLeaderboardBtn) {
+    resetLeaderboardBtn.onclick = () => {
+      if (confirm('Deseja zerar os recordes da galera neste navegador?')) {
+        scores = [];
+        saveLocal('amigos_run_scores_v3', scores);
+        renderLeaderboard();
+        updateBestDisplay();
+        renderFriendsCarousel();
+        showToast('RECORDES ZERADOS!');
+      }
+    };
+  }
 
   // Inicialização do Jogo e do Sistema Online Global
+  if (window.ChristmasTheme) {
+    window.ChristmasTheme.music.attach(audio);
+    window.ChristmasTheme.initUI();
+  }
   updateAudioUi();
   renderFriendsCarousel();
   setLeaderboardTab('global');
   updatePlayerProfileUi();
   onFriendSelected();
-  draw();
+  lastTime = performance.now();
+  if (!animationFrameId) {
+    animationFrameId = requestAnimationFrame(gameLoop);
+  }
 
   // Conexão e sincronização do servidor online
   registerPlayer();

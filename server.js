@@ -1037,15 +1037,32 @@ app.use((req, res) => {
 // Inicialização segura com migração
 async function startServer() {
   await db.init();
-  server.listen(PORT, '0.0.0.0', () => {
-    console.log(`====================================================`);
-    console.log(`🎮 A GRANDE FAMÍLIA GAME — SERVIDOR ONLINE & RANKING 🎮`);
-    console.log(`Porta: ${PORT}`);
-    console.log(`Ambiente: ${process.env.NODE_ENV || 'production'}`);
-    console.log(`Armazenamento: ${db.isPostgres ? 'PostgreSQL' : 'JSON Atômico (data/)'}`);
-    console.log(`WebSocket: /ws`);
-    console.log(`====================================================`);
-  });
+  const preferredPort = Number(PORT);
+
+  const listen = (port) => {
+    server.once('error', (err) => {
+      if (err.code === 'EADDRINUSE' && port < preferredPort + 20) {
+        console.log(`[SERVIDOR] Porta ${port} ocupada. Tentando porta ${port + 1}...`);
+        listen(port + 1);
+        return;
+      }
+      console.error('[SERVIDOR] Falha ao iniciar:', err.message);
+      process.exitCode = 1;
+    });
+
+    server.listen(port, '0.0.0.0', () => {
+      console.log(`====================================================`);
+      console.log(`🎮 A GRANDE FAMÍLIA GAME — SERVIDOR ONLINE & RANKING 🎮`);
+      console.log(`Porta: ${port}`);
+      console.log(`Local: http://localhost:${port}`);
+      console.log(`Ambiente: ${process.env.NODE_ENV || 'production'}`);
+      console.log(`Armazenamento: ${db.isPostgres ? 'PostgreSQL' : 'JSON Atômico (data/)'}`);
+      console.log(`WebSocket: /ws`);
+      console.log(`====================================================`);
+    });
+  };
+
+  listen(preferredPort);
 }
 
 startServer().catch(err => {
